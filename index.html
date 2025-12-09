@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Stylumia × Increff | From Market Signal to Merchandising Action</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    name="description"
+    content="Stylumia × Increff Merchandising Engine: a closed-loop, intelligence-led system that connects trend prediction, buy planning, pricing, allocation, replenishment and liquidation."
+  >
+
+  <!-- Basic Open Graph for LinkedIn / WhatsApp sharing -->
+  <meta property="og:title" content="Stylumia × Increff | From Market Signal to Merchandising Action">
+  <meta property="og:description" content="A unified intelligence-led merchandising engine for fashion retail: from trend prediction to buy planning, pricing, allocation, replenishment and liquidation.">
+  <meta property="og:type" content="website">
+  <!-- If you have a cover image, update this URL after deploy -->
+  <!-- <meta property="og:image" content="https://your-domain.com/og-image.jpg"> -->
+
+  <style>
+    :root {
+      --bg: #060814;
+      --bg-alt: #0d1020;
+      --card: #14182a;
+      --accent: #ffb347;
+      --accent-soft: rgba(255, 179, 71, 0.12);
+      --text: #f5f7ff;
+      --text-muted: #a5abc7;
+      --border: #242842;
+      --pill-bg: #191d33;
+      --shadow-soft: 0 18px 35px rgba(0, 0, 0, 0.35);
+      --radius-lg: 18px;
+      --radius-pill: 999px;
+      --max-width: 1100px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #171c3b 0, #060814 55%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    header.page-header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 32px;
+    }
+
+    .pill-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--pill-bg);
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      color: var(--text-muted);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(255, 179, 71, 0.7);
+    }
+
+    .title-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 3vw, 2.75rem);
+      margin: 0;
+      letter-spacing: 0.02em;
+    }
+
+    h1 span.highlight {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 620px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.8fr);
+      gap: 20px;
+      margin-top: 16px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 840px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .hero-card, .hero-stat-card {
+      background: radial-gradient(circle at top left, rgba(255, 179, 71, 0.16), transparent 55%),
+                  var(--card);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .hero-stat-card {
+      background: linear-gradient(145deg, rgba(255, 179, 71, 0.09), rgba(7, 10, 26, 0.9));
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-card h2,
+    .hero-stat-card h2 {
+      font-size: 16px;
+      margin: 0 0 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+    }
+
+    .hero-card p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .hero-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      font-size: 11px;
+      padding: 5px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(3, 6, 23, 0.6);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .chip strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .stat {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(3, 6, 23, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .section {
+      margin-top: 40px;
+      padding: 22px 20px;
+      background: var(--bg-alt);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 18px;
+      margin: 0;
+    }
+
+    .section p {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 840px) {
+      .two-column {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    h3 {
+      font-size: 15px;
+      margin-top: 0;
+      margin-bottom: 6px;
+    }
+
+    h4 {
+      font-size: 14px;
+      margin-bottom: 6px;
+      margin-top: 14px;
+    }
+
+    ul {
+      padding-left: 18px;
+      margin: 6px 0 12px;
+    }
+
+    li {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .story-block {
+      padding: 14px 14px 16px;
+      background: rgba(10, 13, 34, 0.9);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 10px;
+    }
+
+    .story-block strong {
+      color: var(--accent);
+    }
+
+    .flywheel-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr);
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .flywheel-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .flywheel-step {
+      padding: 14px 14px 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+    }
+
+    .flywheel-step h4 {
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 10px;
+      color: var(--text-muted);
+      background: rgba(3, 6, 23, 0.7);
+    }
+
+    .value-block {
+      margin-top: 6px;
+      font-size: 13px;
+    }
+
+    .value-block strong {
+      color: var(--text);
+    }
+
+    .promo-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+
+    .promo-item {
+      padding: 12px 12px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      font-size: 13px;
+    }
+
+    .promo-item strong {
+      color: var(--accent);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .impact-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .impact-table th,
+    .impact-table td {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 8px;
+      vertical-align: top;
+    }
+
+    .impact-table th {
+      background: rgba(15, 19, 44, 0.9);
+      text-align: left;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .impact-table td strong {
+      color: var(--accent);
+    }
+
+    .pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill-strip span {
+      padding: 6px 11px;
+      border-radius: var(--radius-pill);
+      background: var(--pill-bg);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .cta-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .cta-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 13px;
+      font-weight: 500;
+      border: none;
+      outline: none;
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #ffb347, #ff8a3d);
+      color: #1b1305;
+      box-shadow: 0 12px 26px rgba(255, 138, 61, 0.35);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid rgba(255, 179, 71, 0.5);
+    }
+
+    .btn span.icon {
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="page-header">
+      <div class="pill-row">
+        <div class="pill-dot"></div>
+        <span>Joint Merchandising Story • Stylumia × Increff</span>
+      </div>
+
+      <div class="title-row">
+        <h1>
+          From <span class="highlight">Market Signal</span> to <span class="highlight">Merchandising Action</span>
+        </h1>
+        <p class="subtitle">
+          Stylumia provides the demand intelligence. Increff Merchandising Software provides the execution intelligence.
+          Together, they create a closed-loop system that connects trend prediction, buy planning, pricing, allocation,
+          replenishment, and liquidation.
+        </p>
+      </div>
+
+      <div class="hero-grid">
+        <section class="hero-card">
+          <h2>Executive Narrative</h2>
+          <p>
+            Fashion and apparel retail are under simultaneous pressure to be more trend-right, more profitable, and more
+            sustainable. Customers expect the right product, in their size, on their preferred channel. Investors expect
+            better margins and faster inventory turns.
+          </p>
+          <p>
+            Stylumia × Increff together offer an intelligence-led merchandising engine that helps brands:
+          </p>
+          <div class="hero-chip-row">
+            <div class="chip"><strong>Lower</strong> inventory risk</div>
+            <div class="chip"><strong>Higher</strong> revenue per sq.ft.</div>
+            <div class="chip"><strong>Better</strong> sell-through</div>
+            <div class="chip"><strong>Faster</strong> in-season decisions</div>
+          </div>
+        </section>
+
+        <aside class="hero-stat-card">
+          <h2>Closed-Loop Merchandising System</h2>
+          <div class="chip">Trend prediction → Buy planning → Pricing → Allocation → Replenishment → Liquidation</div>
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="stat-label">Inventory reduction</div>
+              <div class="stat-value">10–25%</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Sell-through uplift</div>
+              <div class="stat-value">20–30%</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Revenue uplift</div>
+              <div class="stat-value">10–15%</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">EOSS inventory</div>
+              <div class="stat-value">30–40%↓</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <!-- Leadership Story -->
+    <section class="section" id="leadership-challenge">
+      <div class="section-header">
+        <div class="section-kicker">01 • The Leadership Challenge</div>
+      </div>
+      <h2 class="section-title">The Chief Merchandising Officer’s Reality</h2>
+      <p>
+        Imagine a Chief Merchandising Officer at a fashion retailer preparing for next season. She has a sea of data:
+        last year’s sell-through, store reports, OTB spreadsheets, CRM dashboards – yet three issues refuse to go away.
+      </p>
+
+      <div class="story-block">
+        <h3>What keeps her up at night?</h3>
+        <ul>
+          <li><strong>Looking backwards, not forwards:</strong> Internal reports focus on last season, not the wider market’s future.</li>
+          <li><strong>Trend shifts show up too late:</strong> By the time silhouettes cool off or new details spike, buys are locked in.</li>
+          <li><strong>Newness feels risky:</strong> There is no objective way to size and back new concepts beyond intuition.</li>
+        </ul>
+        <p>
+          Meanwhile, global and digital-native competitors are using broader data and AI to sense demand earlier and react faster.
+          Winners don’t buy more; they systematically buy more of the right product, place it in the right locations, at the right
+          time and price.
+        </p>
+      </div>
+    </section>
+
+    <!-- Two Lenses -->
+    <section class="section" id="two-lenses">
+      <div class="section-header">
+        <div class="section-kicker">02 • Two Complementary Lenses</div>
+      </div>
+      <h2 class="section-title">Demand Intelligence × Execution Intelligence</h2>
+      <div class="two-column">
+        <div>
+          <h3>Stylumia – Demand Intelligence</h3>
+          <p>
+            Stylumia is a demand sensing and trend forecasting platform for fashion, lifestyle, and adjacent categories. It reads
+            millions of consumer and market signals across e-commerce, brands, retailers, and social platforms and converts them
+            into <strong>True Demand</strong>.
+          </p>
+          <h4>Key questions Stylumia answers</h4>
+          <ul>
+            <li>Which categories and sub-categories are structurally growing or declining?</li>
+            <li>What is the <strong>bestseller DNA</strong> – the winning mix of colour, fabric, silhouette, detail, size, and price?</li>
+            <li>Where are the demand gaps – attributes and price points winning in the market but missing in your range?</li>
+            <li>How much demand can a new product capture, even with no internal history?</li>
+            <li>How do competitor pricing and promotions shape elasticity and demand?</li>
+          </ul>
+          <p>
+            Stylumia is your <strong>external, forward-looking lens</strong>: what’s happening in the market and with consumers, beyond
+            last year’s internal sales.
+          </p>
+        </div>
+
+        <div>
+          <h3>Increff Merchandising Software – Execution Intelligence</h3>
+          <p>
+            Increff Merchandising Software is an AI-driven planning and inventory optimization suite built specifically for fashion
+            and retail. It turns intelligence and strategy into <strong>day-to-day decisions</strong>.
+          </p>
+          <h4>Pre-season planning & buy</h4>
+          <ul>
+            <li>Buy planning linked to financial and OTB targets</li>
+            <li>Assortment & range structuring (width, depth, options, size curves)</li>
+            <li>OTB planning with real-world constraints</li>
+            <li>Store profiling and cluster creation</li>
+            <li>Attribute-wise product targets (silhouette, fabric, sustainability mix, etc.)</li>
+          </ul>
+          <h4>In-season execution & pricing</h4>
+          <ul>
+            <li>Automated allocation using sell-through and size curves</li>
+            <li>Smart replenishment and size-set optimization</li>
+            <li>Rebalancing & Inter Store Transfers (IST)</li>
+            <li>Markdown planning and lifecycle pricing</li>
+            <li>Unified analytics and omni-channel visibility</li>
+          </ul>
+          <p>
+            Increff is your <strong>internal, operational lens</strong>: the engine that ensures intelligence actually drives
+            allocation, replenishment, pricing, and range actions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flywheel -->
+    <section class="section" id="flywheel">
+      <div class="section-header">
+        <div class="section-kicker">03 • From Signal to Action</div>
+      </div>
+      <h2 class="section-title">The Closed-Loop Merchandising Flywheel</h2>
+      <p>
+        Stylumia and Increff together form a continuous, compounding loop:
+        <strong>Sense → Plan → Execute → Learn → Refine</strong>.
+      </p>
+
+      <div class="flywheel-grid">
+        <!-- Pre-Season -->
+        <div class="flywheel-step">
+          <h4>
+            <span class="pill-tag">Pre-season</span>
+            Decide what to make & buy
+          </h4>
+          <div class="value-block">
+            <strong>Objective:</strong> Decide what to make/buy, in what quantity, at what price, and for which stores/channels
+            before the season.
+          </div>
+          <h4>Stylumia provides</h4>
+          <ul>
+            <li>AI-based trend & demand prediction</li>
+            <li>Bestseller DNA identification</li>
+            <li>Optimized assortment & attribute-level demand guidance</li>
+            <li>Trend-led colour, fabric, silhouette & price positioning</li>
+            <li>Consumer demand gap analysis (white spaces)</li>
+          </ul>
+          <h4>Increff operationalizes</h4>
+          <ul>
+            <li>Pre-season buy planning</li>
+            <li>Assortment planning & range structuring</li>
+            <li>OTB planning with constraints</li>
+            <li>Store profiling & clustering</li>
+            <li>Attribute-wise target setting</li>
+          </ul>
+          <h4>Brand value & impact</h4>
+          <ul>
+            <li>Buy exactly what customers want</li>
+            <li>Reduce overbuying and dead inventory</li>
+            <li>Shorter decision cycles for merch teams</li>
+            <li><strong>10–25% inventory reduction</strong>; higher design hit-ratio</li>
+          </ul>
+        </div>
+
+        <!-- In-Season -->
+        <div class="flywheel-step">
+          <h4>
+            <span class="pill-tag">In-season</span>
+            Allocate, replenish & react
+          </h4>
+          <div class="value-block">
+            <strong>Objective:</strong> Put the right product in the right store/channel at the right time, and respond quickly
+            to demand patterns.
+          </div>
+          <h4>Stylumia provides</h4>
+          <ul>
+            <li>Real-time demand sensing</li>
+            <li>Style “velocity” and early trend shift detection</li>
+            <li>Predictive indicators of future winners</li>
+          </ul>
+          <h4>Increff executes</h4>
+          <ul>
+            <li>Automated allocation using sell-through & size curves</li>
+            <li>Smart replenishment & size-set optimization</li>
+            <li>Rebalancing & IST to move inventory to high-demand stores</li>
+            <li>Markdown planning driven by performance & targets</li>
+          </ul>
+          <h4>Brand value & impact</h4>
+          <ul>
+            <li>Boost performance of fast movers</li>
+            <li>Reduce size breaks, stock-outs, and lost sales</li>
+            <li><strong>20–30% faster sell-through</strong></li>
+            <li><strong>10–15% uplift in revenue vs baseline</strong></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flywheel-grid" style="margin-top: 14px;">
+        <!-- Pricing -->
+        <div class="flywheel-step">
+          <h4>
+            <span class="pill-tag">Lifecycle pricing</span>
+            Protect margin, reduce EOSS pain
+          </h4>
+          <div class="value-block">
+            <strong>Objective:</strong> Maximize margin from launch to promotions and end-of-season.
+          </div>
+          <h4>Stylumia provides</h4>
+          <ul>
+            <li>AI-driven competitive pricing insights</li>
+            <li>Elasticity-based pricing recommendations</li>
+            <li>Market & competitor benchmarking</li>
+          </ul>
+          <h4>Increff executes</h4>
+          <ul>
+            <li>Rule-based markdown engine</li>
+            <li>Store-level pricing actions</li>
+            <li>Automated promotions planning</li>
+            <li>Continuous forecast-driven pricing</li>
+          </ul>
+          <h4>Brand value & impact</h4>
+          <ul>
+            <li>Maximize margins without guesswork</li>
+            <li>Optimized pricing across product lifecycle</li>
+            <li><strong>2–5% incremental margin</strong></li>
+            <li><strong>30–40% reduction</strong> in EOSS inventory needing deep discounting</li>
+          </ul>
+        </div>
+
+        <!-- Analytics -->
+        <div class="flywheel-step">
+          <h4>
+            <span class="pill-tag">Analytics</span>
+            One source of truth
+          </h4>
+          <div class="value-block">
+            <strong>Objective:</strong> Give teams a single, shared view of merchandising performance and market signals.
+          </div>
+          <h4>Stylumia provides</h4>
+          <ul>
+            <li>Fashion-trend dashboards</li>
+            <li>Consumer taste evolution reports</li>
+            <li>Attribute performance insights</li>
+          </ul>
+          <h4>Increff provides</h4>
+          <ul>
+            <li>Unified merchandising performance view</li>
+            <li>Style/SKU/store-cluster deep dives</li>
+            <li>Range health tracking and real-time omni-channel visibility</li>
+          </ul>
+          <h4>Brand value</h4>
+          <ul>
+            <li>One source of truth for merchandising, planning, design & leadership</li>
+            <li>Reduced manual analysis time</li>
+            <li>Increased decision accuracy and speed</li>
+            <li>Data democratization across teams</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Game Changer -->
+    <section class="section" id="why-game-changer">
+      <div class="section-header">
+        <div class="section-kicker">04 • Why This Combination Wins</div>
+      </div>
+      <h2 class="section-title">Why Stylumia × Increff Is a Game-Changer</h2>
+      <div class="promo-list">
+        <div class="promo-item">
+          <strong>End-to-end merchandising intelligence</strong>
+          From predicting demand to planning, allocation, pricing, and liquidation – not just point tools in isolation.
+        </div>
+        <div class="promo-item">
+          <strong>Zero-guesswork buying</strong>
+          Buying guided by True Demand, bestseller DNA, and demand gaps – not just intuition and last-year sales.
+        </div>
+        <div class="promo-item">
+          <strong>Speed & responsiveness</strong>
+          Real-time sensing plus automated execution so you don’t just report faster – you react faster than competitors.
+        </div>
+        <div class="promo-item">
+          <strong>Higher profitability</strong>
+          Better buys + smarter allocations + optimized pricing translate directly into better margins and stock productivity.
+        </div>
+        <div class="promo-item">
+          <strong>Lower inventory risk</strong>
+          Significant reduction in dead stock and dependence on heavy end-of-season discounting.
+        </div>
+      </div>
+    </section>
+
+    <!-- Combined Impact -->
+    <section class="section" id="combined-impact">
+      <div class="section-header">
+        <div class="section-kicker">05 • Combined Impact</div>
+      </div>
+      <h2 class="section-title">Strategy View – From Goal to Net Impact</h2>
+      <table class="impact-table">
+        <thead>
+          <tr>
+            <th>Strategic goal</th>
+            <th>Stylumia lever</th>
+            <th>Increff lever</th>
+            <th>Net impact</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Reduce overbuying</td>
+            <td>Demand forecasting, bestseller DNA, demand gap analysis</td>
+            <td>OTB planning, buy limits, range structuring</td>
+            <td><strong>Lower inventory holding</strong>, fewer wrong bets</td>
+          </tr>
+          <tr>
+            <td>Improve sell-through</td>
+            <td>Trend alignment, early winner detection</td>
+            <td>Smart allocation, replenishment, markdown optimization</td>
+            <td><strong>Faster turns</strong>, improved cash flow</td>
+          </tr>
+          <tr>
+            <td>Enhance margins</td>
+            <td>Competitive & elasticity-based pricing insights</td>
+            <td>Targeted, rule-based markdown & pricing execution</td>
+            <td><strong>Improved gross margins</strong>, less margin leakage</td>
+          </tr>
+          <tr>
+            <td>Strengthen brand relevance</td>
+            <td>Trend-led design direction, consumer taste evolution</td>
+            <td>Right product, right store, right time</td>
+            <td><strong>Stronger customer preference</strong> & repeat purchases</td>
+          </tr>
+          <tr>
+            <td>Operational efficiency</td>
+            <td>Predictive intelligence reduces trial-and-error</td>
+            <td>Automation of planning, allocation & reporting</td>
+            <td><strong>Smaller teams</strong> delivering higher output and impact</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Who it works for -->
+    <section class="section" id="who-for">
+      <div class="section-header">
+        <div class="section-kicker">06 • Fit Assessment</div>
+      </div>
+      <h2 class="section-title">Who This Works Best For</h2>
+      <p>
+        The Stylumia × Increff engine is especially powerful wherever trend complexity, size complexity, and channel complexity
+        are high.
+      </p>
+      <div class="pill-strip">
+        <span>Fashion & apparel retailers</span>
+        <span>D2C brands with 100+ SKUs</span>
+        <span>Private label brands</span>
+        <span>Omni-channel retail chains</span>
+        <span>Footwear</span>
+        <span>Ethnicwear</span>
+        <span>Fast fashion</span>
+        <span>Kidswear & lifestyle</span>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section" id="cta">
+      <div class="section-header">
+        <div class="section-kicker">07 • Next Steps</div>
+      </div>
+      <h2 class="section-title">Turn Merchandising into a High-Performing Engine</h2>
+      <div class="cta-section">
+        <p>
+          Let’s transform your merchandising into a high-performing, data-led engine that senses demand earlier, buys with
+          confidence, allocates with precision, and protects margin across the lifecycle.
+        </p>
+        <ul>
+          <li><strong>Joint demo – Stylumia × Increff:</strong> See the end-to-end flow from trend insight to buy plan, allocation, pricing and markdown.</li>
+          <li><strong>Audit of your current process:</strong> Map your buying and allocation flow and identify where demand and execution intelligence can unlock maximum value.</li>
+        </ul>
+        <div class="cta-buttons">
+          <!-- Replace href with your actual Calendly / form / mail link -->
+          <a class="btn btn-primary" href="mailto:youremail@increff.com?subject=Stylumia%20×%20Increff%20Joint%20Demo%20Request">
+            <span class="icon">▶</span>
+            Request Joint Demo
+          </a>
+          <a class="btn btn-outline" href="mailto:youremail@increff.com?subject=Stylumia%20×%20Increff%20Conversation">
+            <span class="icon">✉</span>
+            Talk to Our Team
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      Stylumia × Increff Merchandising Story • Intelligence-led retail for the next decade.
+    </footer>
+  </div>
+</body>
+</html>
